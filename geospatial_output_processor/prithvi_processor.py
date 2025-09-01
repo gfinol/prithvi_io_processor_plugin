@@ -5,7 +5,7 @@ import numpy as np
 import rasterio
 import torch
 from typing import Any, Optional, Union, Sequence
-from vllm.entrypoints.openai.protocol import IOProcessorPluginResponse, IOProcessorPluginRequest
+from vllm.entrypoints.openai.protocol import IOProcessorResponse, IOProcessorRequest
 from vllm.inputs.data import PromptType
 from vllm.outputs import PoolingRequestOutput
 from vllm.plugins.io_processors.interface import IOProcessor
@@ -218,7 +218,7 @@ class PrithviMultimodalDataProcessor(IOProcessor):
         if type(request) == dict:
             image_prompt = ImagePrompt(**request)
             return image_prompt
-        if isinstance(request, IOProcessorPluginRequest):
+        if isinstance(request, IOProcessorRequest):
             if not hasattr(request, "data"):
                 raise ValueError("missing 'data' field in OpenAIBaseModel Request")
             
@@ -232,8 +232,8 @@ class PrithviMultimodalDataProcessor(IOProcessor):
         
         raise ValueError("Unable to parse request")
 
-    def plugin_out_to_response(self, plugin_out: Any) -> IOProcessorPluginResponse:
-        return IOProcessorPluginResponse(
+    def plugin_out_to_response(self, plugin_out: Any) -> IOProcessorResponse:
+        return IOProcessorResponse(
             request_id = plugin_out.request_id,
             data=plugin_out,
         )
